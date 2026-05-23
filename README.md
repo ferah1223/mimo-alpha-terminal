@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# MiMo Alpha Terminal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A MiMo-first crypto research terminal for token analysis, whitepaper scanning, and narrative due diligence.**
 
-Currently, two official plugins are available:
+MiMo Alpha Terminal turns rough crypto notes into a structured research report: summary, token utility, risk score, red flags, bull case, bear case, and next diligence questions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It is built as a practical AI API showcase — not another generic chatbot wrapper.
 
-## React Compiler
+![Dashboard Overview](public/screenshots/01-dashboard-overview.jpg)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Core idea
 
-## Expanding the ESLint configuration
+Crypto research is usually scattered across docs, whitepapers, tokenomics pages, and market notes. This app gives that workflow a focused AI interface:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- paste a project brief, docs excerpt, or whitepaper section
+- choose the analysis mode
+- run the research workflow with MiMo by default
+- optionally switch to OpenAI as a fallback provider
+- export the final report as Markdown
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **MiMo-first provider setup**
+  - MiMo is the default AI provider
+  - OpenAI is available as an optional fallback
+  - API keys are stored locally in the browser
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Three research modes**
+  - Token analysis
+  - Whitepaper scan
+  - Narrative research
+
+- **Structured AI output**
+  - Executive summary
+  - Narrative fit
+  - Token utility
+  - Risk score
+  - Red flags
+  - Bull case
+  - Bear case
+  - Next diligence questions
+
+- **Demo fallback mode**
+  - If no API key is set, the app still generates a local sample report
+  - Useful for reviewing the UI without credentials
+
+- **Markdown export**
+  - Copy the generated research report for notes, decks, or submission writeups
+
+## Screenshots
+
+### Dashboard overview
+![Dashboard Overview](public/screenshots/01-dashboard-overview.jpg)
+
+### Provider settings
+![Provider Settings](public/screenshots/02-provider-settings.jpg)
+
+### Risk report
+![Risk Report](public/screenshots/03-risk-report.jpg)
+
+### Whitepaper scan
+![Whitepaper Scan](public/screenshots/04-whitepaper-scan.jpg)
+
+### Export flow
+![Export Flow](public/screenshots/05-export-flow.jpg)
+
+## Tech stack
+
+- React
+- TypeScript
+- Vite
+- CSS custom design system
+- Browser localStorage for API key demo storage
+
+## Run locally
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the local Vite URL, usually:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+http://localhost:5173
 ```
+
+## Build
+
+```bash
+npm run build
+```
+
+## API key notes
+
+This is a frontend showcase. API keys are stored in browser `localStorage` for demo convenience.
+
+For production use, the provider calls should be moved behind a server-side gateway so API keys are not exposed to the client.
+
+## Disclaimer
+
+This app is for research workflow demos only. It is not financial advice, investment advice, or a replacement for independent due diligence.
